@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Burger Navigation</title>
+    <style>
+        body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f3f3f3;
+        }
+
+        .navbar {
+            width: 100%;
+            background: linear-gradient(#8c8b8b, #b1b1b1);
+            padding: 15px 25px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .nav-links a:hover {
+            color: #eaf4ff;
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .burger div {
+            width: 30px;
+            height: 4px;
+            background: white;
+            transition: 0.4s;
+        }
+
+
+        .burger.active div:nth-child(1) {
+            transform: translateY(10px) rotate(45deg);
+        }
+        .burger.active div:nth-child(2) {
+            opacity: 0;
+        }
+        .burger.active div:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+
+        .dropdown {
+            display: none;
+            flex-direction: column;
+            background: #d2d2d2;
+            padding: 12px;
+            position: absolute;
+            right: 25px;
+            top: 65px;
+            border-radius: 6px;
+        }
+
+        .dropdown a {
+            padding: 8px 0;
+            text-decoration: none;
+            color: #222;
+            font-size: 17px;
+        }
+
+
+        .container {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 20px;
+            transition: 0.3s ease;
+        }
+
+        .card {
+            background: #c6eef2;
+            padding: 18px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            
+            
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideFade 0.7s ease forwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+        .card:nth-child(3) { animation-delay: 0.6s; }
+
+
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(25px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            50% { transform: translateY(-10px) scale(1.03); opacity: 0.95; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .float {
+            animation: floatUp 0.6s ease;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #444;
+            font-size: 14px;
+        }
+
+
+        @media(max-width: 900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+        }
+        </style>
+        </head>
+
+        <body>
+
+        <div class="navbar">
+            <div class="nav-title">Hamburger Navigation</div>
+
+            
+            <div class="nav-links">
+                <a href="#" class="nav-btn">Home</a>
+                <a href="#" class="nav-btn">About</a>
+                <a href="#" class="nav-btn">Contact</a>
+            </div>
+
+            
+            <div class="burger" id="burgerBtn">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            
+            <div class="dropdown" id="dropdownMenu">
+                <a href="#" class="nav-btn">Home</a>
+                <a href="#" class="nav-btn">About</a>
+                <a href="#" class="nav-btn">Contact</a>
+            </div>
+        </div>
+
+        <div class="container" id="contentArea">
+
+            <div class="card">
+                <h2>Home</h2>
+                <p>Where Our Passions Meets Us.</p>
+            </div>
+
+            <div class="card">
+                <h2>About</h2>
+                <p>This webpage is an activity about Burger Navigation.</p>
+            </div>
+
+            <div class="card">
+                <h2>Contacts</h2>
+                <p><strong>Institutional Email:</strong> 
+                vince.jocutan.ecoast@panpacificu.edu.ph</p>
+            </div>
+
+        </div>
+
+
+        <div class="footer">
+            Web Systems Technology <br>
+            Panpacific University Urdaneta <br>
+            © 2025 Vince Allen Jocutan. To God Be All The Glory.
+        </div>
+
+        <script>
+
+        const burger = document.getElementById("burgerBtn");
+        const dropdown = document.getElementById("dropdownMenu");
+
+        burger.addEventListener("click", () => {
+            burger.classList.toggle("active");
+            dropdown.style.display =
+                dropdown.style.display === "flex" ? "none" : "flex";
+        });
+
+
+        const content = document.getElementById("contentArea");
+        const navButtons = document.querySelectorAll(".nav-btn");
+
+        navButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                content.classList.remove("float");  
+                void content.offsetWidth;           
+                content.classList.add("float");     
+            });
+        });
+        </script>
+
+        </body>
+        </html>
